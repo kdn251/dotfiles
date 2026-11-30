@@ -121,6 +121,12 @@
     "interval": 5
   },
 "network": {
+    // Track Wi-Fi independently of VPN/default-route changes.
+    "interface": "wlan0",
+    // Keep the signal icon if Waybar temporarily loses its cached IP address.
+    "format": "{icon}",
+    "format-linked": "{icon}",
+    "format-disabled": "󰤭",
     // Signal-strength ramp (empty outline -> filled cone), mapped across
     // signalStrength 0-100. Same Material Design glyphs omarchy uses.
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
@@ -133,6 +139,7 @@
     // the "Open Network Manager" button in it launches nmtui.
     "on-click": "~/scripts/wifi-panel.sh",
     "tooltip-format": "{ifname}",
+    "tooltip-format-linked": "<b>{essid}</b>\n{signalStrength}% ({signaldBm} dBm)  ·  {frequency} GHz\nWi-Fi linked · IP status unavailable",
     "tooltip-format-wifi": "<b>{essid}</b>\n{signalStrength}% ({signaldBm} dBm)  ·  {frequency} GHz\n↓ {bandwidthDownBits}   ↑ {bandwidthUpBits}"
 },
   "custom/twitch_dl": {
