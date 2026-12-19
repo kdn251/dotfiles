@@ -479,6 +479,7 @@ hl.config({ ["input"] = { ["touchpad"] = { ["disable_while_typing"] = true } } }
 hl.device({ ["name"] = "logitech-wireless-mouse-mx-master-3-1", ["sensitivity"] = -0.8 })
 
 
+
 --##################
 --## KEYBINDINGS ###
 --##################
@@ -783,7 +784,7 @@ hl.bind("Alt + SHIFT + code:34", hl.dsp.exec_cmd("~/scripts/yt-pip-cdp.py --rate
 -- line, so the two read as one strip. 0.52 = the float's 0.62 minus this window's
 -- own 0.1 width; the -13 is the same gaps_out + border_size margin the float uses.
 -- Moves whenever the PiP rules move.
-hl.window_rule({ ["workspace"] = "special:chatterino_chat silent", ["float"] = true, ["size"] = "(monitor_w*0.1) (monitor_w*0.21375)", ["move"] = "(monitor_w*0.52-13) (monitor_h-monitor_w*0.21375-13)", ["no_initial_focus"] = true, ["animation"] = "slide right", ["match"] = { ["class"] = "^(com.chatterino.chatterino)$" } })
+hl.window_rule({ ["workspace"] = "special:chatterino_chat silent", ["float"] = true, ["size"] = "(monitor_w*0.1) (monitor_w*0.21375)", ["move"] = "(monitor_w*0.52-13) (monitor_h-monitor_w*0.21375-13)", ["no_initial_focus"] = true, ["animation"] = "slide right", ["match"] = { ["class"] = "^(com.chatterino.chatterino)$", ["initial_title"] = "^Chatterino [0-9].*$" } })
 hl.window_rule({ ["workspace"] = "special:chatterino_chat silent", ["float"] = true, ["size"] = "(monitor_w*0.1) (monitor_w*0.21375)", ["move"] = "(monitor_w*0.52-13) (monitor_h-monitor_w*0.21375-13)", ["no_initial_focus"] = true, ["animation"] = "slide right", ["match"] = { ["class"] = "^newsboat-live-chat$" } })
 -- Keep live chats beside the player; YouTube needs extra room for messages.
 hl.window_rule({ ["size"] = "(monitor_w*0.125) (monitor_w*0.21375)", ["move"] = "(monitor_w*0.495-13) (monitor_h-monitor_w*0.21375-13)", ["match"] = { ["class"] = "^newsboat-live-chat$", ["title"] = "^Kick live chat$" } })
@@ -896,3 +897,6 @@ hl.window_rule({ ["opaque"] = true, ["opacity"] = "1.0 override 1.0 override", [
 
 -- Route press and release to Hex for hold-to-talk dictation.
 hl.bind("ALT + space", hl.dsp.global("anomaly.hex:dictation-ALT-space"))
+
+-- Keep Grok Bot fully opaque when active or inactive.
+hl.window_rule({ ["opaque"] = true, ["opacity"] = "1.0 override 1.0 override", ["match"] = { ["class"] = "^grok-bot$" } })
