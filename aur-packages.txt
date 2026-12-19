@@ -10,6 +10,7 @@ faugus-launcher
 google-chrome
 grok-bot-bin
 handy-bin
+handy-bin-debug
 herdr-bin
 hex-bin
 localsend-bin
