@@ -13,6 +13,7 @@ handy-bin
 handy-bin-debug
 herdr-bin
 hex-bin
+ladybird-bin
 localsend-bin
 neofetch
 openai-codex-bin
