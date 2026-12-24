@@ -39,6 +39,19 @@ class BootstrapTests(unittest.TestCase):
             for rel in ['.zshrc', '.config/hypr/hyprland.lua', '.local/bin/hyprctl',
                         '.config/systemd/user/newsboat-maintenance.timer', 'scripts/sound-panel.py']:
                 self.assertTrue((home/rel).is_file(), rel)
+            units = home/'.config/systemd/user'
+            self.assertFalse(units.is_symlink())
+            self.assertFalse(list(units.glob('*.target.wants')))
+            for source in (ROOT/'systemd/.config/systemd/user').glob('*.d'):
+                dropin = units/source.name
+                self.assertFalse(dropin.is_symlink())
+                for conf in source.glob('*.conf'):
+                    self.assertTrue((dropin/conf.name).samefile(conf))
+            self.assertTrue((units/'browse-tunnel.service').is_file())
+            self.assertTrue((home/'.local/bin/netmon.sh').is_file())
+            enabled = (ROOT/'bootstrap/user-services.txt').read_text().splitlines()
+            for name in ['netmon', 'rclone-gdrive', 'syncthing', 'ydotool', 'browse-tunnel']:
+                self.assertIn(name + '.service', enabled)
             for rel in ['etc', 'tests', 'windows', 'patches', 'browser-extension']:
                 self.assertFalse((home/rel).exists(), rel)
             self.assertFalse(list(home.rglob('*.before-*')))

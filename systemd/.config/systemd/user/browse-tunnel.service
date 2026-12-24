@@ -1,0 +1,11 @@
+[Unit]
+Description=Tunnel browse relay on boole to local Brave
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/ssh -F /dev/null -i %h/.ssh/id_ed25519 -N -o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -L 19988:127.0.0.1:19988 knaught@boole
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -19,6 +19,14 @@ fi
 [[ $(uname -m) == x86_64 && -f /etc/arch-release ]] || { echo 'Requires x86_64 Arch Linux.' >&2; exit 1; }
 [[ $repo == "$HOME/dotfiles" ]] || { echo 'Keep the checkout at ~/dotfiles for existing scripts.' >&2; exit 1; }
 trap 'echo "Restore stopped at line $LINENO. Fix the error and rerun; no success was recorded." >&2' ERR
+# --no-folding prevents new directory links but can leave old ones in place.
+units="$HOME/.config/systemd/user"
+for dir in "$units" "$units"/*.target.wants "$units"/*.service.d; do
+  if [[ -L $dir ]]; then
+    echo "Replace $dir with a real directory and preserve its entries before restoring." >&2
+    exit 1
+  fi
+done
 if [[ $mode == --desktop ]]; then
   [[ -n ${WAYLAND_DISPLAY:-} ]] || { echo 'Run --desktop inside Hyprland.' >&2; exit 1; }
   bash "$repo/scripts/scripts/restore-file-manager-columns.sh"
@@ -48,7 +56,7 @@ fi
 mapfile -t foreign < <(list "$repo/aur-packages.txt" | sed '/-debug$/d; /^yay$/d')
 ((${#foreign[@]} == 0)) || yay -S --needed "${foreign[@]}"
 stow "${ignore[@]}" --no-folding -d "$repo" -t "$HOME" "${packages[@]}"
-mkdir -p "$HOME/software" "$HOME/.local/state/obs-display-follow"
+mkdir -p "$HOME/GDrive" "$HOME/.local/share/netmon" "$HOME/software" "$HOME/.local/state/obs-display-follow"
 fc-cache -f
 bash "$repo/scripts/scripts/build-waybar-hypr57.sh"
 bash "$repo/scripts/scripts/newsboat-build-paged.sh"

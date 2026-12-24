@@ -181,10 +181,10 @@ backups. The public bootstrap is not a complete replacement for them.
   generic repeatable restore step. GRUB power flags are also hardware-specific.
 - The homelab mount timer/helper are tracked but deliberately not enabled by the
   bootstrap: restore mount definitions, reachability, and private credentials first.
-- The original machine's `rclone-gdrive`, Syncthing, and network monitor units are
-  not all enabled in the current live state; legacy service lists are not the
-  restore source of truth. The authoritative enabled desktop baseline is in
-  `bootstrap/system-services.txt` and `bootstrap/user-services.txt`.
+- Setup enables netmon, rclone-gdrive, Syncthing, ydotool and browse-tunnel at
+  login via `bootstrap/user-services.txt`. Configure the `gdrive:` remote,
+  check the gateway and interface names in `~/.local/bin/netmon.sh`, and
+  follow the [browse tunnel setup](README.md#user-services-and-the-brave-browse-tunnel).
 
 ## Verification and recovery
 

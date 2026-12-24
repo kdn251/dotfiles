@@ -73,3 +73,6 @@ scripts/scripts/obs-display-create.so
 *.tar.age
 *.tar.gz.age
 **/secrets.zsh
+
+# systemctl --user enable owns these links.
+/systemd/.config/systemd/user/*.target.wants/

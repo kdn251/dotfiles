@@ -1,6 +1,8 @@
 # Direct runtime/build dependencies, independent of the hourly package snapshot.
 base-devel
 curl
+iputils
+iw
 git
 python
 stow

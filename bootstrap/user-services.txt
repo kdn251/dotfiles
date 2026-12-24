@@ -1,3 +1,10 @@
+# Login services (default.target)
+netmon.service
+rclone-gdrive.service
+syncthing.service
+ydotool.service
+browse-tunnel.service
+
 agent-attention.service
 computer-notification.service
 hex.service

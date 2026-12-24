@@ -43,6 +43,24 @@ application data, logins, Flatpaks, and hardware-specific setup are covered in t
 [restore checklist](dotfiles.md). Package versions follow Arch/AUR rather than a
 frozen system snapshot.
 
+#### User services and the Brave browse tunnel
+
+Setup runs Stow with `--no-folding`, then uses `systemctl --user enable` for
+the units in `bootstrap/user-services.txt`. Keep drop-in directories and
+`*.target.wants` as real directories. Only systemd should create enablement links.
+
+At login, `browse-tunnel.service` forwards local port 19988 to the relay at
+`127.0.0.1:19988` on `boole`. On a new machine:
+
+1. Start Tailscale and sign in so MagicDNS resolves `boole`.
+2. Provision `~/.ssh/id_ed25519` privately. The `knaught@boole` account must
+   accept it without a passphrase prompt (`BatchMode=yes`). Verify the host
+   key on first connection, then test noninteractive access with
+   `ssh -F /dev/null -i ~/.ssh/id_ed25519 -o BatchMode=yes knaught@boole true`.
+   Keep `-F /dev/null` so interactive SSH forwards cannot collide with the tunnel.
+3. Install the [browse extension in Brave](https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg).
+   Run `browse pair` on `boole` and enter the code in the extension.
+
 #### Hyprland 0.57 desktop compatibility
 
 The active config is `hypr/.config/hypr/hyprland.lua`; the old `.conf` is retained
