@@ -52,6 +52,17 @@
   100% { opacity: 1; }
 }
 
+#custom-screen_recorder {
+  padding: 0 9px;
+}
+
+#custom-screen_recorder.active {
+  background-color: rgba(255, 85, 85, 0.16);
+  color: #ff7070;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
 #custom-dnd {
   padding: 0 8px;
 }

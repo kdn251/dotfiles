@@ -29,6 +29,7 @@
     // "custom/rclone",
     // "pulseaudio",
     // "temperature",
+    "custom/screen_recorder",
     "custom/dnd",
     "custom/display",
     // One audio icon for volume controls and device selection.
@@ -154,6 +155,16 @@
     "cursor": true,
     "on-click": "~/scripts/twitch-dl-panel.sh",
     "tooltip": true
+  },
+  "custom/screen_recorder": {
+    "exec": "~/.config/waybar/scripts/screen-recorder.sh status",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true,
+    "cursor": true,
+    "on-click": "~/.config/waybar/scripts/screen-recorder.sh click",
+    "on-click-right": "~/.config/waybar/scripts/screen-recorder.sh open"
   },
   "custom/dnd": {
     "format": "{}",
