@@ -163,6 +163,7 @@ signal-desktop
 socat
 sof-firmware
 sshfs
+steam
 stow
 strace
 strawberry
@@ -220,4 +221,3 @@ zoxide
 zram-generator
 zsh
 zsh-autosuggestions
-tions
