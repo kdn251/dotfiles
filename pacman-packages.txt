@@ -196,6 +196,7 @@ waybar
 wev
 wf-recorder
 wget
+whisper-cpp
 wikiman
 wine
 wine-mono

@@ -18,11 +18,13 @@ neofetch
 openai-codex-bin
 opencode-bin
 opencode-desktop-bin
+opensky-bin
 pi-bin
 slack-desktop
 vesktop
 voxtype-bin
 wallust
 wayland-boomer-git
+wlrctl
 yay
 zoom
